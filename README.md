@@ -32,9 +32,9 @@ A background thread in the Rust backend runs one loop on a configurable poll int
 
 1. List running processes with `sysinfo` and normalize names (case, `.exe` suffix).
 2. Resolve one preset: manual pin first, then the highest-priority enabled process rule that matches, then the default preset.
-3. Publish that preset over Discord IPC (`discord-rich-presence`), reconnecting when Discord restarts and re-sending on a 15 s heartbeat.
+3. Publish the preset over Discord IPC (`discord-rich-presence`). If no preset applies, clear the presence on that poll. Resend the current state on reconnect and every 15 seconds.
 
-Configuration is a versioned JSON file written through a temp file and backup, so an interrupted save does not leave a broken config. The React + Mantine UI talks to the backend through Tauri commands.
+ActivityMux uses a temporary file and backup to make interrupted saves of the versioned JSON configuration recoverable. The React + Mantine UI talks to the backend through Tauri commands.
 
 ## Getting started
 
